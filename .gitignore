@@ -1,0 +1,48 @@
+HELP.md
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+upload
+file
+temp
+.vscode/
+docker_run.sh
+/src/main/resources/mcp-servers.json
+/src/main/resources/application-local.yaml
+/src/main/resources/application-prod.yaml
+medical-ai-platform/node_modules
+medical-ai-platform/node_modules/*
+translation-app/node_modules
+translation-app/node_modules/*
+translation-app/dist
+translation-app/dist/*
+medical-ai-platform/dist
+medical-ai-platform/dist/*
