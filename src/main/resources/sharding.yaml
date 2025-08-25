@@ -1,0 +1,25 @@
+# 数据源配置部分
+dataSources:
+  # 数据源ds_0配置
+  ai_agent:
+    # 使用HikariCP连接池
+    dataSourceClassName: com.zaxxer.hikari.HikariDataSource
+    # 连接本地MySQL服务器，端口3306，数据库名ds_0
+    jdbcUrl: jdbc:mysql://localhost:3306/ai_agent?allowPublicKeyRetrieval=true&useSSL=false
+    # 数据库用户名
+    username: root
+    # 数据库密码
+    password: root
+
+# 分片规则配置
+rules:
+  # 分片规则
+  - !SHARDING
+    # 表分片规则配置
+    tables:
+      user: # 配置不需要分片的表
+        actualDataNodes: ai_agent.user
+      app:
+        actualDataNodes: ai_agent.app
+      chat_history:
+        actualDataNodes: ai_agent.chat_history

@@ -1,0 +1,85 @@
+--- #邮箱配置
+spring:
+  mail:
+    host: smtp.163.com
+    port: 465
+    protocol: smtps
+    username: 123@163.com
+    password: ${SMTP_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+    default-encoding: UTF-8
+
+--- #api-key配置
+spring:
+  ai: #聊天模型 必须兼容openai接口格式
+    api-key: api-key
+    base-url: base-url
+    model: 模型名称
+  embedded: # 嵌入模型 必须兼容openai接口格式
+    api-key: api-key
+    base-url: base-url
+    model: 文本嵌入模型名称
+
+--- #rabbitmq 配置
+spring:
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: root
+    password: root
+
+--- #spring ai 向量数据库配置
+spring:
+  ai:
+    vectorstore:
+      pgvector:
+        index-type: HNSW
+        dimensions: 1024
+        distance-type: COSINE_DISTANCE
+        max-document-batch-size: 10000 # Optional: Maximum number of documents per batch
+        jdbc-url: jdbc:postgresql://localhost:5432/agent
+        username: root
+        password: root
+        database: agent
+        table-name: vector_store_agent_doctor
+
+--- # redis配置
+spring:
+  # redis配置
+  data:
+    redis:
+      # Redis数据库索引（默认为0）
+      database: 2
+      # Redis服务器地址
+      host: localhost
+      # Redis服务器连接端口
+      port: 6379
+      # Redis服务器连接密码（默认为空）
+      # password:
+      # 连接超时时间
+      timeout: 10s
+      lettuce:
+        pool:
+          # 连接池最大连接数
+          max-active: 1024
+          # 连接池最大阻塞等待时间（使用负值表示没有限制）
+          max-wait: 100ms
+          # 连接池中的最大空闲连接
+          max-idle: 50
+          # 连接池中的最小空闲连接
+          min-idle: 5
+
+--- #langchain4j mcp key配置
+langchain4j:
+  key:
+    mcp:
+      amap-maps-api-key: xxx
+--- #langchain4j tool 配置
+pdf:
+  url: https://xx.xx.cn
